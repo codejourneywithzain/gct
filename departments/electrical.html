@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical Department – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Electrical Engineering Technology Department at Government College of Technology Layyah. Learn about faculty, labs, programs, and facilities.">
+  <meta property="og:title" content="Electrical Department – GCT Layyah">
+  <meta property="og:description" content="Complete information about Electrical department at GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/departments/electrical">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Department page specific styles */
+    .dept-hero {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 6rem 1rem 4rem;
+      margin-top: 70px;
+      text-align: center;
+    }
+    
+    .dept-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .dept-hero p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .dept-about {
+      padding: 4rem 0;
+      background: var(--white);
+    }
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .about-content h2 {
+      color: var(--navy);
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .about-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    
+    .stat-box {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-box i {
+      font-size: 2rem;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-box h3 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    .stat-box p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .hod-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .hod-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .hod-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hod-details {
+      padding: 2.5rem;
+    }
+    
+    .hod-details h3 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .hod-details .designation {
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hod-details .message {
+      color: #555;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hod-details .qualification {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+    
+    .hod-details i {
+      color: var(--green);
+      width: 20px;
+    }
+    
+    .faculty-section {
+      padding: 4rem 0;
+      background: var(--white);
+    }
+    
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .faculty-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #eee;
+    }
+    
+    .faculty-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .faculty-image {
+      height: 250px;
+      overflow: hidden;
+    }
+    
+    .faculty-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .faculty-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .faculty-info h4 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    .faculty-info .position {
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    
+    .faculty-info .qualification {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .faculty-info .specialization {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .faculty-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .faculty-social a {
+      color: var(--navy);
+      transition: var(--transition);
+    }
+    
+    .faculty-social a:hover {
+      color: var(--green);
+    }
+    
+    .labs-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .lab-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    
+    .lab-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .lab-card i {
+      font-size: 3rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .lab-card h4 {
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    
+    .lab-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+    
+    .programs-section {
+      padding: 4rem 0;
+      background: var(--white);
+    }
+    
+    .programs-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .program-item {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--green);
+    }
+    
+    .program-item h4 {
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    
+    .program-item p {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    
+    .program-item a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .program-item a:hover {
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 1024px) {
+      .faculty-grid,
+      .labs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .about-grid,
+      .hod-card,
+      .programs-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .faculty-grid,
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hod-image {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="departments.html">All Departments</a>
+          <a href="cit.html">CIT</a>
+          <a href="mechanical.html">Mechanical</a>
+          <a href="civil.html">Civil</a>
+          <a href="electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- Department Hero -->
+  <section class="dept-hero">
+    <div class="container">
+      <h1>Electrical Engineering Technology</h1>
+      <p>Electrical Department | Powering the future with skilled professionals</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="dept-about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <h2>About the Department</h2>
+          <p>The Electrical Engineering Technology department at GCT Layyah was established in 1996 and has been a cornerstone of technical education in the region. The department has produced thousands of skilled electrical technicians who are serving in power generation companies, manufacturing industries, and maintenance sectors across Pakistan and abroad.</p>
+          <p>The curriculum covers power systems, electrical machines, electronics, industrial control, PLC programming, and renewable energy technologies. Students receive extensive hands-on training in our well-equipped laboratories, preparing them for the challenges of the modern electrical industry.</p>
+          
+          <div class="about-stats">
+            <div class="stat-box">
+              <i class="fas fa-users"></i>
+              <h3>280+</h3>
+              <p>Current Students</p>
+            </div>
+            <div class="stat-box">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <h3>13</h3>
+              <p>Faculty Members</p>
+            </div>
+            <div class="stat-box">
+              <i class="fas fa-flask"></i>
+              <h3>5</h3>
+              <p>Electrical Labs</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="../assets/img/departments/electrical-lab.jpg" alt="Electrical Engineering Lab" style="width:100%; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Head of Department Section -->
+  <section class="hod-section">
+    <div class="container">
+      <h2 style="color: var(--navy); text-align: center; margin-bottom: 3rem;">Head of Department</h2>
+      
+      <div class="hod-card">
+        <div class="hod-image">
+          <img src="../assets/img/faculty/hod-electrical.jpg" alt="Prof. Muhammad Aslam">
+        </div>
+        <div class="hod-details">
+          <h3>Prof. Muhammad Aslam</h3>
+          <div class="designation">Head of Electrical Department</div>
+          <div class="message">"Welcome to the Electrical Engineering Department. Electricity is the backbone of modern civilization, and our department is committed to producing skilled technicians who can meet the growing demands of the power sector and industry. We focus on both theoretical knowledge and practical skills, ensuring our graduates are ready to contribute from day one."</div>
+          <div class="qualification"><i class="fas fa-graduation-cap"></i> M.Sc. Electrical Engineering, UET Lahore</div>
+          <div class="qualification"><i class="fas fa-clock"></i> 22+ years teaching and industry experience</div>
+          <div class="qualification"><i class="fas fa-trophy"></i> Professional Engineer (PE), Certified Energy Manager</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Section (6 faculty members) -->
+  <section class="faculty-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Faculty</h2>
+        <p>Experienced instructors dedicated to student success</p>
+      </div>
+      
+      <div class="faculty-grid">
+        <!-- Faculty 1 - HOD -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical1.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Prof. Muhammad Aslam</h4>
+            <div class="position">Head of Department</div>
+            <div class="qualification">M.Sc. Electrical Engineering</div>
+            <div class="specialization">Power Systems, Energy Management</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Faculty 2 -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical2.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Engr. Rashid Mahmood</h4>
+            <div class="position">Associate Professor</div>
+            <div class="qualification">M.Sc. Electrical Engineering</div>
+            <div class="specialization">Electrical Machines, Power Generation</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Faculty 3 -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical3.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Engr. Shazia Kausar</h4>
+            <div class="position">Assistant Professor</div>
+            <div class="qualification">M.Sc. Electronics</div>
+            <div class="specialization">Electronics, Instrumentation</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Faculty 4 -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical4.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Engr. Kamran Akhtar</h4>
+            <div class="position">Lecturer</div>
+            <div class="qualification">B.Sc. Electrical Engineering</div>
+            <div class="specialization">PLC, Industrial Automation</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Faculty 5 -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical5.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Mr. Faisal Javed</h4>
+            <div class="position">Lab Engineer</div>
+            <div class="qualification">B.Sc. Electrical Engineering</div>
+            <div class="specialization">Wiring, Installation, Safety</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Faculty 6 -->
+        <div class="faculty-card">
+          <div class="faculty-image">
+            <img src="../assets/img/faculty/faculty-electrical6.jpg" alt="Faculty Member">
+          </div>
+          <div class="faculty-info">
+            <h4>Engr. Ayesha Khan</h4>
+            <div class="position">Lecturer</div>
+            <div class="qualification">M.Sc. Electrical Engineering</div>
+            <div class="specialization">Renewable Energy, Solar Systems</div>
+            <div class="faculty-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Labs Section -->
+  <section class="labs-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Labs & Facilities</h2>
+        <p>Modern labs with advanced electrical equipment</p>
+      </div>
+      
+      <div class="labs-grid">
+        <div class="lab-card">
+          <i class="fas fa-bolt"></i>
+          <h4>Power Systems Lab</h4>
+          <p>Transmission line simulators, protection relays, and power factor correction equipment.</p>
+        </div>
+        <div class="lab-card">
+          <i class="fas fa-cog"></i>
+          <h4>Electrical Machines Lab</h4>
+          <p>DC motors, AC motors, generators, transformers, and motor control centers.</p>
+        </div>
+        <div class="lab-card">
+          <i class="fas fa-microchip"></i>
+          <h4>Electronics Lab</h4>
+          <p>Oscilloscopes, function generators, power supplies, and soldering stations.</p>
+        </div>
+        <div class="lab-card">
+          <i class="fas fa-robot"></i>
+          <h4>PLC & Automation Lab</h4>
+          <p>Programmable Logic Controllers, HMI panels, and industrial automation trainers.</p>
+        </div>
+        <div class="lab-card">
+          <i class="fas fa-plug"></i>
+          <h4>Electrical Wiring Lab</h4>
+          <p>Wiring trainers, circuit breakers, switches, and domestic/industrial wiring panels.</p>
+        </div>
+        <div class="lab-card">
+          <i class="fas fa-solar-panel"></i>
+          <h4>Renewable Energy Lab</h4>
+          <p>Solar panels, wind turbine simulators, and battery storage systems for green energy training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Offered -->
+  <section class="programs-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Programs Offered</h2>
+        <p>Quality technical education in Electrical Engineering</p>
+      </div>
+      
+      <div class="programs-list">
+        <div class="program-item">
+          <h4>DAE Electrical Technology</h4>
+          <p>3-year diploma program covering power systems, electrical machines, electronics, and industrial control.</p>
+          <a href="../programs/dae-electrical.html">View Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="program-item">
+          <h4>Short Courses</h4>
+          <p>PLC Programming, Solar System Installation, Electrical Wiring, and Industrial Automation.</p>
+          <a href="../contact/contact.html">Contact for Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section style="background: linear-gradient(135deg, var(--navy), var(--green)); color: white; padding: 4rem 0; text-align: center;">
+    <div class="container">
+      <h2 style="color: white; margin-bottom: 1rem;">Join the Electrical Department</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Start your career in Electrical Engineering with GCT Layyah</p>
+      <div class="cta-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="../admissions/apply-online.html" class="btn-primary" style="background: white; color: var(--navy);">Apply Now</a>
+        <a href="../contact/contact.html" class="btn-secondary" style="background: transparent; color: white; border: 2px solid white;">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

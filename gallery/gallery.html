@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description"
+    content="Explore the photo gallery of Government College of Technology Layyah. View campus, labs, workshops, events, and student activities.">
+  <meta property="og:title" content="Gallery – GCT Layyah">
+  <meta property="og:description" content="Photo gallery of GCT Layyah campus and facilities.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/gallery">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Gallery page specific styles */
+    .gallery-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 2rem auto 3rem;
+      color: #555;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      color: white;
+      padding: 1rem;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-item .overlay p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      height: auto;
+      max-height: 90vh;
+      border-radius: 4px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: -20px;
+      right: 0;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-lightbox:hover {
+      color: var(--green);
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: -40px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      padding: 1rem;
+      user-select: none;
+      transition: 0.3s;
+    }
+
+    .lightbox-nav:hover {
+      color: var(--green);
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .next {
+      right: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Gallery</h1>
+      <p>Glimpses of campus life, labs, workshops, and events</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+
+      <!-- Intro -->
+      <div class="gallery-intro">
+        <p>Take a visual tour of Government College of Technology Layyah. Explore our campus, state-of-the-art labs,
+          workshops, library, and student activities.</p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- Image 1 -->
+        <div class="gallery-item" data-index="0">
+          <img src="../assets/img/gallery/campus1.jpg" alt="Campus Main Building" loading="lazy">
+          <div class="overlay">
+            <p>Main Building</p>
+          </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="gallery-item" data-index="1">
+          <img src="../assets/img/gallery/computer-lab.jpg" alt="Computer Lab" loading="lazy">
+          <div class="overlay">
+            <p>Computer Lab</p>
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="gallery-item" data-index="2">
+          <img src="../assets/img/gallery/mechanical-workshop.jpg" alt="Mechanical Workshop" loading="lazy">
+          <div class="overlay">
+            <p>Mechanical Workshop</p>
+          </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="gallery-item" data-index="3">
+          <img src="../assets/img/gallery/civil-lab.jpg" alt="Civil Lab" loading="lazy">
+          <div class="overlay">
+            <p>Civil Lab</p>
+          </div>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="gallery-item" data-index="4">
+          <img src="../assets/img/gallery/electrical-lab.jpg" alt="Electrical Lab" loading="lazy">
+          <div class="overlay">
+            <p>Electrical Lab</p>
+          </div>
+        </div>
+
+        <!-- Image 6 -->
+        <div class="gallery-item" data-index="5">
+          <img src="../assets/img/gallery/library.jpg" alt="Central Library" loading="lazy">
+          <div class="overlay">
+            <p>Central Library</p>
+          </div>
+        </div>
+
+        <!-- Image 7 -->
+        <div class="gallery-item" data-index="6">
+          <img src="../assets/img/gallery/sports-ground.jpg" alt="Sports Ground" loading="lazy">
+          <div class="overlay">
+            <p>Sports Ground</p>
+          </div>
+        </div>
+
+        <!-- Image 8 -->
+        <div class="gallery-item" data-index="7">
+          <img src="../assets/img/gallery/event.jpg" alt="College Event" loading="lazy">
+          <div class="overlay">
+            <p>Annual Sports Day</p>
+          </div>
+        </div>
+
+        <!-- Image 9 -->
+        <div class="gallery-item" data-index="8">
+          <img src="../assets/img/gallery/campus2.jpg" alt="Campus View" loading="lazy">
+          <div class="overlay">
+            <p>Campus View</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Load More Button (optional) -->
+      <div style="text-align: center; margin: 3rem 0;">
+        <button class="btn-secondary" onclick="alert('More images coming soon!')">Load More</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal">
+    <span class="close-lightbox">&times;</span>
+    <span class="lightbox-nav prev" id="prevBtn">&#10094;</span>
+    <span class="lightbox-nav next" id="nextBtn">&#10095;</span>
+    <div class="lightbox-content">
+      <img id="lightboxImage" src="" alt="">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    // Lightbox functionality
+    document.addEventListener('DOMContentLoaded', function () {
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImage');
+      const captionText = document.getElementById('lightboxCaption');
+      const closeBtn = document.querySelector('.close-lightbox');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let currentIndex = 0;
+      const images = [];
+
+      // Collect image data from gallery items
+      galleryItems.forEach((item, index) => {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.overlay p') ? item.querySelector('.overlay p').innerText : '';
+        images.push({
+          src: img.src,
+          caption: caption
+        });
+
+        item.addEventListener('click', function () {
+          currentIndex = index;
+          openModal();
+        });
+      });
+
+      function openModal() {
+        modal.style.display = 'flex';
+        updateModalImage();
+      }
+
+      function updateModalImage() {
+        modalImg.src = images[currentIndex].src;
+        captionText.innerText = images[currentIndex].caption;
+      }
+
+      function closeModal() {
+        modal.style.display = 'none';
+      }
+
+      function prevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateModalImage();
+      }
+
+      function nextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateModalImage();
+      }
+
+      // Event listeners
+      closeBtn.addEventListener('click', closeModal);
+      prevBtn.addEventListener('click', prevImage);
+      nextBtn.addEventListener('click', nextImage);
+
+      // Click outside image to close
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function (e) {
+        if (modal.style.display === 'flex') {
+          if (e.key === 'Escape') {
+            closeModal();
+          } else if (e.key === 'ArrowLeft') {
+            prevImage();
+          } else if (e.key === 'ArrowRight') {
+            nextImage();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

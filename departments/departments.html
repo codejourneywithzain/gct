@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Departments – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Explore all academic departments at Government College of Technology Layyah. Learn about CIT, Mechanical, Civil, and Electrical Engineering departments.">
+  <meta property="og:title" content="All Departments – GCT Layyah">
+  <meta property="og:description" content="Complete information about all departments at GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/departments">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Departments page specific styles */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 6rem 1rem 4rem;
+      margin-top: 70px;
+      text-align: center;
+    }
+    
+    .page-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .page-hero p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .dept-overview {
+      padding: 4rem 0;
+      background: var(--white);
+      text-align: center;
+    }
+    
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .dept-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #eee;
+    }
+    
+    .dept-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .dept-header {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    
+    .dept-header i {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .dept-header h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .dept-header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    .dept-body {
+      padding: 2rem;
+    }
+    
+    .dept-info {
+      margin-bottom: 1.5rem;
+    }
+    
+    .dept-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      color: #555;
+    }
+    
+    .dept-info-item i {
+      width: 20px;
+      color: var(--green);
+    }
+    
+    .dept-description {
+      color: #666;
+      line-height: 1.6;
+      margin: 1.5rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+    
+    .dept-footer {
+      padding: 1.5rem;
+      background: var(--gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .dept-btn {
+      background: var(--green);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .dept-btn:hover {
+      background: #094d1b;
+    }
+    
+    .dept-stats {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    
+    .stat-label {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    
+    .faculty-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .faculty-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .faculty-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .faculty-card h4 {
+      color: var(--navy);
+      margin: 1rem 0 0.3rem;
+    }
+    
+    .faculty-card p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .lab-section {
+      padding: 4rem 0;
+      background: white;
+    }
+    
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .lab-item {
+      text-align: center;
+      padding: 2rem;
+      background: var(--gray);
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+    
+    .lab-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .lab-item i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .lab-item h4 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    
+    .lab-item p {
+      color: #555;
+    }
+    
+    @media (max-width: 1024px) {
+      .faculty-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lab-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+      .faculty-grid,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .dept-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="departments.html">All Departments</a>
+          <a href="cit.html">CIT</a>
+          <a href="mechanical.html">Mechanical</a>
+          <a href="civil.html">Civil</a>
+          <a href="electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Academic Departments</h1>
+      <p>Explore our specialized departments offering quality technical education</p>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section class="dept-overview">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">Government College of Technology Layyah has four specialized departments, each equipped with modern laboratories and experienced faculty. Our departments are designed to provide students with the best technical education and practical skills for their chosen fields.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Departments Grid -->
+  <section style="padding: 2rem 0 4rem;">
+    <div class="container">
+      <div class="dept-grid">
+        
+        <!-- CIT Department Card -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <i class="fas fa-laptop-code"></i>
+            <h3>CIT Department</h3>
+            <p>Computer Information Technology</p>
+          </div>
+          <div class="dept-body">
+            <div class="dept-info">
+              <div class="dept-info-item">
+                <i class="fas fa-user-tie"></i>
+                <span><strong>Head of Department:</strong> Prof. Ahmed Raza</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>Faculty:</strong> 8 Instructors</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-flask"></i>
+                <span><strong>Labs:</strong> 3 Computer Labs</span>
+              </div>
+            </div>
+            <div class="dept-description">
+              The CIT department focuses on software development, networking, database management, and web technologies. Students get hands-on experience with modern programming languages and tools.
+            </div>
+          </div>
+          <div class="dept-footer">
+            <div class="dept-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Students</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Labs</div>
+              </div>
+            </div>
+            <a href="cit.html" class="dept-btn">View Department <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Mechanical Department Card -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <i class="fas fa-cogs"></i>
+            <h3>Mechanical Department</h3>
+            <p>Mechanical Engineering Technology</p>
+          </div>
+          <div class="dept-body">
+            <div class="dept-info">
+              <div class="dept-info-item">
+                <i class="fas fa-user-tie"></i>
+                <span><strong>Head of Department:</strong> Dr. Khalid Mahmood</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>Faculty:</strong> 10 Instructors</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-flask"></i>
+                <span><strong>Labs:</strong> 4 Workshops & Labs</span>
+              </div>
+            </div>
+            <div class="dept-description">
+              The Mechanical department covers machine design, thermodynamics, workshop technology, and industrial automation. Students gain practical experience in modern workshops.
+            </div>
+          </div>
+          <div class="dept-footer">
+            <div class="dept-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Students</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Labs</div>
+              </div>
+            </div>
+            <a href="mechanical.html" class="dept-btn">View Department <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Civil Department Card -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <i class="fas fa-draw-polygon"></i>
+            <h3>Civil Department</h3>
+            <p>Civil Engineering Technology</p>
+          </div>
+          <div class="dept-body">
+            <div class="dept-info">
+              <div class="dept-info-item">
+                <i class="fas fa-user-tie"></i>
+                <span><strong>Head of Department:</strong> Engr. Sajid Ali</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>Faculty:</strong> 9 Instructors</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-flask"></i>
+                <span><strong>Labs:</strong> 3 Labs & Drawing Hall</span>
+              </div>
+            </div>
+            <div class="dept-description">
+              The Civil department specializes in construction technology, surveying, structural design, and materials testing. Students work with modern surveying equipment and testing machines.
+            </div>
+          </div>
+          <div class="dept-footer">
+            <div class="dept-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Students</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Labs</div>
+              </div>
+            </div>
+            <a href="civil.html" class="dept-btn">View Department <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- Electrical Department Card -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <i class="fas fa-bolt"></i>
+            <h3>Electrical Department</h3>
+            <p>Electrical Engineering Technology</p>
+          </div>
+          <div class="dept-body">
+            <div class="dept-info">
+              <div class="dept-info-item">
+                <i class="fas fa-user-tie"></i>
+                <span><strong>Head of Department:</strong> Prof. Muhammad Aslam</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>Faculty:</strong> 8 Instructors</span>
+              </div>
+              <div class="dept-info-item">
+                <i class="fas fa-flask"></i>
+                <span><strong>Labs:</strong> 4 Electrical Labs</span>
+              </div>
+            </div>
+            <div class="dept-description">
+              The Electrical department covers power systems, electrical machines, wiring, electronics, and industrial control. Students gain hands-on experience with modern electrical equipment.
+            </div>
+          </div>
+          <div class="dept-footer">
+            <div class="dept-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Students</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Labs</div>
+              </div>
+            </div>
+            <a href="electrical.html" class="dept-btn">View Department <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Section -->
+  <section class="faculty-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Distinguished Faculty</h2>
+        <p>Experienced instructors dedicated to student success</p>
+      </div>
+      
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <img src="../assets/img/faculty/faculty1.jpg" alt="Faculty Member">
+          <h4>Prof. Ahmed Raza</h4>
+          <p>Head of CIT Department</p>
+        </div>
+        <div class="faculty-card">
+          <img src="../assets/img/faculty/faculty2.jpg" alt="Faculty Member">
+          <h4>Dr. Khalid Mahmood</h4>
+          <p>Head of Mechanical Department</p>
+        </div>
+        <div class="faculty-card">
+          <img src="../assets/img/faculty/faculty3.jpg" alt="Faculty Member">
+          <h4>Engr. Sajid Ali</h4>
+          <p>Head of Civil Department</p>
+        </div>
+        <div class="faculty-card">
+          <img src="../assets/img/faculty/faculty4.jpg" alt="Faculty Member">
+          <h4>Prof. Muhammad Aslam</h4>
+          <p>Head of Electrical Department</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Facilities -->
+  <section class="lab-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Department Labs & Facilities</h2>
+        <p>Modern labs equipped with latest technology</p>
+      </div>
+      
+      <div class="lab-grid">
+        <div class="lab-item">
+          <i class="fas fa-desktop"></i>
+          <h4>Computer Labs</h4>
+          <p>3 fully equipped computer labs with latest software</p>
+        </div>
+        <div class="lab-item">
+          <i class="fas fa-tools"></i>
+          <h4>Mechanical Workshop</h4>
+          <p>Industrial machines for hands-on training</p>
+        </div>
+        <div class="lab-item">
+          <i class="fas fa-ruler-combined"></i>
+          <h4>Civil Lab</h4>
+          <p>Materials testing and surveying equipment</p>
+        </div>
+        <div class="lab-item">
+          <i class="fas fa-bolt"></i>
+          <h4>Electrical Labs</h4>
+          <p>Power systems, machines, and control labs</p>
+        </div>
+        <div class="lab-item">
+          <i class="fas fa-drafting-compass"></i>
+          <h4>Drawing Halls</h4>
+          <p>Spacious drawing halls for engineering design</p>
+        </div>
+        <div class="lab-item">
+          <i class="fas fa-microchip"></i>
+          <h4>Electronics Lab</h4>
+          <p>Modern electronics and PLC equipment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section style="background: var(--gray); padding: 4rem 0; text-align: center;">
+    <div class="container">
+      <h2 style="color: var(--navy); margin-bottom: 1.5rem;">Choose Your Department</h2>
+      <p style="font-size: 1.2rem; color: #555; margin-bottom: 2rem;">Each department offers unique opportunities for technical education and career growth.</p>
+      <div class="cta-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="../admissions/apply-online.html" class="btn-primary">Apply Now</a>
+        <a href="../contact/contact.html" class="btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

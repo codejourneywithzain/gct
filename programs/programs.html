@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Programs – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Explore all DAE programs offered at Government College of Technology Layyah. Choose from CIT, Mechanical, Civil, and Electrical Engineering Technology.">
+  <meta property="og:title" content="All DAE Programs – GCT Layyah">
+  <meta property="og:description" content="Complete list of diploma programs at GCT Layyah with details, duration, and career opportunities.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/programs/programs">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Programs page specific styles */
+    .filter-container {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+    
+    .filter-title {
+      color: var(--navy);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    
+    .filter-buttons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background: var(--gray);
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    
+    .filter-btn:hover {
+      background: var(--green);
+      color: white;
+    }
+    
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+    }
+    
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .program-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #eee;
+    }
+    
+    .program-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .program-header {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .program-header i {
+      font-size: 2.5rem;
+    }
+    
+    .program-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    .program-header p {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+    
+    .program-body {
+      padding: 1.5rem;
+    }
+    
+    .program-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      color: #555;
+    }
+    
+    .program-detail i {
+      width: 20px;
+      color: var(--green);
+    }
+    
+    .program-description {
+      color: #666;
+      line-height: 1.6;
+      margin: 1rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+    
+    .program-footer {
+      padding: 1.5rem;
+      background: var(--gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .program-btn {
+      background: var(--green);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .program-btn:hover {
+      background: #094d1b;
+    }
+    
+    .program-stats {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    
+    .stat-label {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: var(--gray);
+      border-radius: 10px;
+      display: none;
+    }
+    
+    .no-results i {
+      font-size: 3rem;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .program-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="programs.html">All Programs</a>
+          <a href="dae-cit.html">DAE CIT</a>
+          <a href="dae-mechanical.html">DAE Mechanical</a>
+          <a href="dae-civil.html">DAE Civil</a>
+          <a href="dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our Diploma Programs</h1>
+      <p>Choose your path in engineering and technology</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Program Overview -->
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">Government College of Technology Layyah offers 3-year Diploma of Associate Engineering (DAE) programs under PBTE & TEVTA Punjab. All programs are designed to meet modern industry requirements.</p>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-container">
+        <div class="filter-title">
+          <i class="fas fa-filter" style="color: var(--green); margin-right: 8px;"></i> Programs:
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Programs</button>
+          <button class="filter-btn" data-filter="cit">DAE CIT</button>
+          <button class="filter-btn" data-filter="mechanical">DAE Mechanical</button>
+          <button class="filter-btn" data-filter="civil">DAE Civil</button>
+          <button class="filter-btn" data-filter="electrical">DAE Electrical</button>
+        </div>
+      </div>
+
+      <!-- Programs Grid -->
+      <div class="programs-grid" id="programsGrid">
+        
+        <!-- DAE CIT Card -->
+        <div class="program-card" data-category="cit">
+          <div class="program-header">
+            <i class="fas fa-laptop-code"></i>
+            <div>
+              <h3 style="color: white;">DAE CIT</h3>
+              <p style="color: white;">Computer Information Technology</p>
+            </div>
+          </div>
+          <div class="program-body">
+            <div class="program-detail">
+              <i class="fas fa-clock"></i>
+              <span><strong>Duration:</strong> 3 Years (6 Semesters)</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-users"></i>
+              <span><strong>Annual Intake:</strong> 60 Students</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-graduation-cap"></i>
+              <span><strong>Eligibility:</strong> Matric Science with 45% marks</span>
+            </div>
+            <div class="program-description">
+              Focuses on software development, networking, database management, and web technologies. Prepares students for careers in IT industry.
+            </div>
+          </div>
+          <div class="program-footer">
+            <div class="program-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Seats</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3 Yrs</div>
+                <div class="stat-label">Duration</div>
+              </div>
+            </div>
+            <a href="dae-cit.html" class="program-btn">View Details <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- DAE Mechanical Card -->
+        <div class="program-card" data-category="mechanical">
+          <div class="program-header">
+            <i class="fas fa-cogs"></i>
+            <div>
+              <h3 style="color: white;">DAE Mechanical</h3>
+              <p style="color: white;">Mechanical Engineering Technology</p>
+            </div>
+          </div>
+          <div class="program-body">
+            <div class="program-detail">
+              <i class="fas fa-clock"></i>
+              <span><strong>Duration:</strong> 3 Years (6 Semesters)</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-users"></i>
+              <span><strong>Annual Intake:</strong> 60 Students</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-graduation-cap"></i>
+              <span><strong>Eligibility:</strong> Matric Science with 45% marks</span>
+            </div>
+            <div class="program-description">
+              Covers machine design, thermodynamics, workshop technology, and industrial automation. Prepares students for manufacturing and maintenance sectors.
+            </div>
+          </div>
+          <div class="program-footer">
+            <div class="program-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Seats</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3 Yrs</div>
+                <div class="stat-label">Duration</div>
+              </div>
+            </div>
+            <a href="dae-mechanical.html" class="program-btn">View Details <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- DAE Civil Card -->
+        <div class="program-card" data-category="civil">
+          <div class="program-header">
+            <i class="fas fa-draw-polygon"></i>
+            <div>
+              <h3 style="color: white;">DAE Civil</h3>
+              <p style="color: white;">Civil Engineering Technology</p>
+            </div>
+          </div>
+          <div class="program-body">
+            <div class="program-detail">
+              <i class="fas fa-clock"></i>
+              <span><strong>Duration:</strong> 3 Years (6 Semesters)</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-users"></i>
+              <span><strong>Annual Intake:</strong> 60 Students</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-graduation-cap"></i>
+              <span><strong>Eligibility:</strong> Matric Science with 45% marks</span>
+            </div>
+            <div class="program-description">
+              Includes structural design, construction materials, surveying, and project management. Prepares students for construction and infrastructure projects.
+            </div>
+          </div>
+          <div class="program-footer">
+            <div class="program-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Seats</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3 Yrs</div>
+                <div class="stat-label">Duration</div>
+              </div>
+            </div>
+            <a href="dae-civil.html" class="program-btn">View Details <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+        <!-- DAE Electrical Card -->
+        <div class="program-card" data-category="electrical">
+          <div class="program-header">
+            <i class="fas fa-bolt"></i>
+            <div>
+              <h3 style="color: white;">DAE Electrical</h3>
+              <p style="color: white;">Electrical Engineering Technology</p>
+            </div>
+          </div>
+          <div class="program-body">
+            <div class="program-detail">
+              <i class="fas fa-clock"></i>
+              <span><strong>Duration:</strong> 3 Years (6 Semesters)</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-users"></i>
+              <span><strong>Annual Intake:</strong> 60 Students</span>
+            </div>
+            <div class="program-detail">
+              <i class="fas fa-graduation-cap"></i>
+              <span><strong>Eligibility:</strong> Matric Science with 45% marks</span>
+            </div>
+            <div class="program-description">
+              Covers power systems, electrical machines, wiring, electronics, and industrial control. Prepares students for power and manufacturing sectors.
+            </div>
+          </div>
+          <div class="program-footer">
+            <div class="program-stats">
+              <div class="stat">
+                <div class="stat-value">60</div>
+                <div class="stat-label">Seats</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">3 Yrs</div>
+                <div class="stat-label">Duration</div>
+              </div>
+            </div>
+            <a href="dae-electrical.html" class="program-btn">View Details <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results Message -->
+      <div class="no-results" id="noResults">
+        <i class="fas fa-search"></i>
+        <h3>No Programs Found</h3>
+        <p>No programs match your selected filter. Please try another category.</p>
+      </div>
+
+     
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    // Program Filter Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const programCards = document.querySelectorAll('.program-card');
+      const noResults = document.getElementById('noResults');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Get filter value
+          const filterValue = this.getAttribute('data-filter');
+          
+          let visibleCount = 0;
+          
+          // Show/hide cards based on filter
+          programCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.display = 'block';
+              visibleCount++;
+            } else {
+              card.style.display = 'none';
+            }
+          });
+          
+          // Show "no results" message if no cards visible
+          if (visibleCount === 0) {
+            noResults.style.display = 'block';
+          } else {
+            noResults.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

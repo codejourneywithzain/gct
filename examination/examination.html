@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Examination section of Government College of Technology Layyah. Get date sheets, results, and examination rules and regulations.">
+  <meta property="og:title" content="Examination – GCT Layyah">
+  <meta property="og:description" content="All examination-related information at GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/examination">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Examination page specific styles */
+    .examination-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .exam-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    
+    .exam-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .exam-card-header {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .exam-card-header i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .exam-card-header h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .exam-card-body {
+      padding: 2rem;
+    }
+    
+    .exam-card-body p {
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    
+    .exam-card-footer {
+      padding: 1.5rem;
+      background: var(--gray);
+      text-align: center;
+    }
+    
+    .exam-btn {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .exam-btn:hover {
+      background: #094d1b;
+    }
+    
+    .rules-section {
+      background: var(--gray);
+      padding: 4rem 0;
+      margin: 2rem 0;
+    }
+    
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .rule-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .rule-card i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .rule-card h4 {
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    
+    .rule-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+    
+    .office-info {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+    
+    .office-info h3 {
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .office-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .office-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--gray);
+      border-radius: 8px;
+    }
+    
+    .office-item i {
+      font-size: 1.5rem;
+      color: var(--green);
+      width: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .examination-grid,
+      .rules-grid,
+      .office-details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="examination.html">Examination</a>
+          <a href="date-sheet.html">Date Sheet</a>
+          <a href="results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Examination Section</h1>
+      <p>All examination-related information at one place</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Introduction -->
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">The examination section manages all aspects of student assessment including date sheets, results, and examination rules. All examinations are conducted according to PBTE regulations.</p>
+      </div>
+
+      <!-- Main Examination Cards -->
+      <div class="examination-grid">
+        
+        <!-- Date Sheet Card -->
+        <div class="exam-card">
+          <div class="exam-card-header">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Date Sheet</h3>
+          </div>
+          <div class="exam-card-body">
+            <p>Get your examination date sheets for annual and supplementary examinations. Date sheets are available online on PBTE website and at college office.</p>
+          </div>
+          <div class="exam-card-footer">
+            <a href="date-sheet.html" class="exam-btn">View Date Sheets</a>
+          </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="exam-card">
+          <div class="exam-card-header">
+            <i class="fas fa-file-alt"></i>
+            <h3>Results</h3>
+          </div>
+          <div class="exam-card-body">
+            <p>Check your examination results online via PBTE website or get printed result cards from college examination office.</p>
+          </div>
+          <div class="exam-card-footer">
+            <a href="results.html" class="exam-btn">Check Results</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Examination Rules -->
+      <section class="rules-section">
+        <div class="container">
+          <h2 style="color: var(--navy); text-align: center; margin-bottom: 1rem;">Examination Rules & Regulations</h2>
+          <p style="text-align: center; color: #555; max-width: 700px; margin: 0 auto 2rem;">All students must follow these rules during examinations. Violation may lead to disciplinary action.</p>
+          
+          <div class="rules-grid">
+            <div class="rule-card">
+              <i class="fas fa-id-card"></i>
+              <h4>Roll Number Slip</h4>
+              <p>Students must bring their original roll number slip and college ID card to the examination hall.</p>
+            </div>
+            <div class="rule-card">
+              <i class="fas fa-clock"></i>
+              <h4>Reporting Time</h4>
+              <p>Students must report at least 30 minutes before the start of examination.</p>
+            </div>
+            <div class="rule-card">
+              <i class="fas fa-mobile-alt"></i>
+              <h4>Electronic Devices</h4>
+              <p>Mobile phones, smart watches, and other electronic devices are strictly prohibited.</p>
+            </div>
+            <div class="rule-card">
+              <i class="fas fa-pencil-alt"></i>
+              <h4>Stationery</h4>
+              <p>Bring your own stationery. Sharing of items is not allowed in the examination hall.</p>
+            </div>
+            <div class="rule-card">
+              <i class="fas fa-user-check"></i>
+              <h4>Attendance</h4>
+              <p>Minimum 75% attendance is required to appear in examinations.</p>
+            </div>
+            <div class="rule-card">
+              <i class="fas fa-file-signature"></i>
+              <h4>Malpractice</h4>
+              <p>Any form of cheating or malpractice will result in disqualification and disciplinary action.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Examination Office Contact -->
+      <div class="office-info">
+        <h3><i class="fas fa-building"></i> Examination Office</h3>
+        <div class="office-details">
+          <div class="office-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Location</strong>
+              <p>Ground Floor, Main Building</p>
+            </div>
+          </div>
+          <div class="office-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <strong>Phone</strong>
+              <p>+92 300 0000000</p>
+            </div>
+          </div>
+          <div class="office-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <p>examination@gctlayyah.edu.pk</p>
+            </div>
+          </div>
+          <div class="office-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Office Hours</strong>
+              <p>Monday-Friday, 9:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Important Announcement -->
+      <div style="background: #e8f4e8; border-left: 5px solid var(--green); padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+        <h4 style="color: var(--navy); margin-bottom: 0.5rem;"><i class="fas fa-bullhorn"></i> Latest Announcement</h4>
+        <p>DAE Annual Examination 2026 date sheets will be available from 15 April 2026. Students are advised to regularly check the PBTE website and college notice board.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER  -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

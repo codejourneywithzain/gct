@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Process – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Step-by-step admission process for DAE programs at Government College of Technology Layyah. Learn how to apply online, required documents, and important dates.">
+  <meta property="og:title" content="Admission Process – GCT Layyah">
+  <meta property="og:description" content="Complete guide to admission process at GCT Layyah. Apply now for DAE programs.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/admissions/process">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Admission process specific styles */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .step-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+      border-top: 4px solid var(--green);
+    }
+    
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--green);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: -3rem auto 1.5rem;
+      border: 4px solid var(--white);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .step-card h3 {
+      color: var(--navy);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    .step-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+    
+    .documents-list {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 3rem 0;
+    }
+    
+    .documents-list h3 {
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .documents-list ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .documents-list li {
+      padding: 0.8rem;
+      background: var(--white);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .documents-list i {
+      color: var(--green);
+      font-size: 1.2rem;
+    }
+    
+    .important-dates {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 3rem 0;
+    }
+    
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .date-item {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+    
+    .date-item .day {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    
+    .date-item .month {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .date-item .event {
+      margin-top: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .fee-info {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin: 3rem 0;
+    }
+    
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    
+    .fee-table th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    .fee-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .fee-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .fee-table tr:hover {
+      background: var(--gray);
+    }
+    
+    .btn-large {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      margin: 2rem 0;
+    }
+    
+    .btn-large:hover {
+      background: #094d1b;
+      transform: scale(1.05);
+    }
+    
+    .contact-support {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .contact-support h3 {
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    
+    .support-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    
+    .support-links a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Table overflow fix */
+    .table-responsive {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+    }
+    
+    .fee-table {
+      min-width: 600px; /* Ensures table doesn't shrink too much on mobile */
+    }
+    
+    @media (max-width: 768px) {
+      .process-steps, .dates-grid {
+        grid-template-columns: 1fr;
+      }
+      .documents-list ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (same as index but paths adjusted with ../) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="admission-process.html">Admission Process</a>
+          <a href="eligibility.html">Eligibility Criteria</a>
+          <a href="fee-structure.html">Fee Structure</a>
+          <a href="apply-online.html">Apply Online</a>
+          <a href="prospectus.html">Prospectus</a>
+          <a href="merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Admission Process</h1>
+      <p>Your step-by-step guide to joining GCT Layyah</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Intro text -->
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">Admissions to DAE programs at Government College of Technology Layyah are opened annually. Follow the simple steps below to secure your admission.</p>
+      </div>
+
+      <!-- Step by step process -->
+      <h2 style="color: var(--navy); font-size: 2rem; text-align: center; margin-bottom: 3rem;">Simple 6-Step Process</h2>
+      
+      <div class="process-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Check Eligibility</h3>
+          <p>Ensure you meet the minimum requirements: Matric (Science) with at least 45% marks and age between 14-21 years.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Get Prospectus</h3>
+          <p>Download prospectus from website or collect from college office. It contains all admission details and form.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Fill Application</h3>
+          <p>Complete the application form carefully. Double-check all information before submission.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Attach Documents</h3>
+          <p>Attach all required documents: educational certificates, CNIC/B-form, photographs, and domicile.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">5</div>
+          <h3>Submit Form</h3>
+          <p>Submit the completed form along with fee challan at the college office or upload online.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">6</div>
+          <h3>Wait for Merit List</h3>
+          <p>Check merit list on website. Selected candidates must complete enrollment within given dates.</p>
+        </div>
+      </div>
+
+      <!-- Documents Required -->
+      <div class="documents-list">
+        <h3><i class="fas fa-file-alt" style="margin-right: 10px;"></i> Required Documents</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> Matriculation Certificate (attested)</li>
+          <li><i class="fas fa-check-circle"></i> Matriculation Marks Sheet</li>
+          <li><i class="fas fa-check-circle"></i> CNIC / B-Form (child registration)</li>
+          <li><i class="fas fa-check-circle"></i> Domicile Certificate</li>
+          <li><i class="fas fa-check-circle"></i> 4 Passport size photographs</li>
+          <li><i class="fas fa-check-circle"></i> Character certificate from last institute</li>
+          <li><i class="fas fa-check-circle"></i> Fee deposit challan (after selection)</li>
+          <li><i class="fas fa-check-circle"></i> Any other relevant documents</li>
+        </ul>
+      </div>
+
+      <!-- Important Dates (for 2026) -->
+      <div class="important-dates">
+        <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Important Dates for 2026</h2>
+        <div class="dates-grid">
+          <div class="date-item">
+            <div class="day">15</div>
+            <div class="month">June 2026</div>
+            <div class="event">Application Start</div>
+          </div>
+          <div class="date-item">
+            <div class="day">31</div>
+            <div class="month">July 2026</div>
+            <div class="event">Last Date to Apply</div>
+          </div>
+          <div class="date-item">
+            <div class="day">15</div>
+            <div class="month">August 2026</div>
+            <div class="event">Merit List</div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; opacity: 0.9;">* Dates are tentative. Check website for updates.</p>
+      </div>
+
+      <!-- Fee Information - FIXED with responsive table -->
+      <div class="fee-info">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;"><i class="fas fa-rupee-sign" style="margin-right: 10px;"></i> Fee Structure (Per Year)</h3>
+        <div class="table-responsive">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Program</th>
+                <th>Admission Fee</th>
+                <th>Tuition Fee</th>
+                <th>Total (approx)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DAE CIT</td>
+                <td>Rs. 5,000</td>
+                <td>Rs. 15,000</td>
+                <td>Rs. 20,000</td>
+              </tr>
+              <tr>
+                <td>DAE Mechanical</td>
+                <td>Rs. 5,000</td>
+                <td>Rs. 15,000</td>
+                <td>Rs. 20,000</td>
+              </tr>
+              <tr>
+                <td>DAE Civil</td>
+                <td>Rs. 5,000</td>
+                <td>Rs. 15,000</td>
+                <td>Rs. 20,000</td>
+              </tr>
+              <tr>
+                <td>DAE Electrical</td>
+                <td>Rs. 5,000</td>
+                <td>Rs. 15,000</td>
+                <td>Rs. 20,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 1rem; color: #666;">* Additional charges may apply for lab and examination fees.</p>
+      </div>
+
+      <!-- Call to Action -->
+      <div style="text-align: center;">
+        <a href="apply-online.html" class="btn-large">
+          <i class="fas fa-arrow-right" style="margin-right: 10px;"></i> Apply Online Now
+        </a>
+        <p style="margin-top: 1rem;">or <a href="prospectus.html" style="color: var(--green);">download prospectus</a> for complete details</p>
+      </div>
+
+      <!-- Need Help -->
+      <div class="contact-support">
+        <h3>Need Help with Admission?</h3>
+        <p style="margin-bottom: 1.5rem;">Our admission office is here to assist you</p>
+        <div class="support-links">
+          <a href="tel:+923000000000"><i class="fas fa-phone-alt"></i> Call Us</a>
+          <a href="../contact/contact.html"><i class="fas fa-envelope"></i> Email Us</a>
+          <a href="../contact/contact.html"><i class="fas fa-map-marker-alt"></i> Visit Office</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">Office Hours: Monday-Friday, 8:00 AM - 2:00 PM</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER (same as index with ../ paths) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

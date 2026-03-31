@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facilities – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Explore modern facilities at Government College of Technology Layyah including computer labs, mechanical workshops, civil labs, electrical labs, and library.">
+  <meta property="og:title" content="Facilities – GCT Layyah">
+  <meta property="og:description" content="State-of-the-art facilities at GCT Layyah for quality technical education.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/facilities">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Facilities page specific styles */
+    .facilities-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 2rem auto 4rem;
+      color: #555;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+    
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .facility-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #eee;
+    }
+    
+    .facility-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .facility-image {
+      height: 220px;
+      overflow: hidden;
+    }
+    
+    .facility-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .facility-card:hover .facility-image img {
+      transform: scale(1.1);
+    }
+    
+    .facility-content {
+      padding: 1.5rem;
+    }
+    
+    .facility-content h3 {
+      color: var(--navy);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .facility-content h3 i {
+      color: var(--green);
+      font-size: 1.3rem;
+    }
+    
+    .facility-content p {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    
+    .facility-features {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    
+    .facility-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    .facility-features i {
+      color: var(--green);
+      font-size: 0.9rem;
+    }
+    
+    .stats-section {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 4rem 0;
+      margin: 4rem 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    
+    .stat-item i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .stat-item h3 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-item p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .library-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .library-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .library-content h2 {
+      color: var(--navy);
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .library-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .library-features {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+    
+    .library-features li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      background: white;
+      border-radius: 8px;
+    }
+    
+    .library-features i {
+      color: var(--green);
+      font-size: 1.2rem;
+      width: 25px;
+    }
+    
+    @media (max-width: 1024px) {
+      .facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .facilities-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our Facilities</h1>
+      <p>State-of-the-art infrastructure for quality technical education</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Introduction -->
+      <div class="facilities-intro">
+        <p>Government College of Technology Layyah is equipped with modern facilities to provide students with the best learning environment. Our labs and workshops are designed to give hands-on training using the latest equipment and technology.</p>
+      </div>
+
+      <!-- Facilities Grid -->
+      <h2 style="color: var(--navy); text-align: center; margin-bottom: 2rem;">Our Labs & Workshops</h2>
+      
+      <div class="facilities-grid">
+        
+        <!-- Computer Labs -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/computer-lab.jpg" alt="Computer Lab">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-desktop"></i> Computer Labs</h3>
+            <p>Fully equipped modern computer laboratories with latest hardware and software for CIT students.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> 3 Computer Labs with 90+ systems</li>
+              <li><i class="fas fa-check"></i> Latest software and programming tools</li>
+              <li><i class="fas fa-check"></i> High-speed internet connection</li>
+              <li><i class="fas fa-check"></i> Multimedia projectors in each lab</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mechanical Workshop -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/mechanical-workshop.jpg" alt="Mechanical Workshop">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-cogs"></i> Mechanical Workshop</h3>
+            <p>Advanced mechanical workshop with industrial machines for hands-on training and practical learning.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> Lathe machines, milling, drilling</li>
+              <li><i class="fas fa-check"></i> Welding shop (arc, gas, TIG/MIG)</li>
+              <li><i class="fas fa-check"></i> Fitting and carpentry sections</li>
+              <li><i class="fas fa-check"></i> CNC machine for advanced training</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Civil Lab -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/civil-lab.jpg" alt="Civil Lab">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-draw-polygon"></i> Civil Lab</h3>
+            <p>Well-equipped civil lab with modern testing equipment for material and construction practices.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> Concrete testing equipment</li>
+              <li><i class="fas fa-check"></i> Soil mechanics lab</li>
+              <li><i class="fas fa-check"></i> Surveying instruments (total station)</li>
+              <li><i class="fas fa-check"></i> Materials testing machines</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Electrical Lab -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/electrical-lab.jpg" alt="Electrical Lab">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-bolt"></i> Electrical Lab</h3>
+            <p>Practical electrical training lab with safety standards and real-world equipment exposure.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> Electrical machines lab</li>
+              <li><i class="fas fa-check"></i> Power systems simulator</li>
+              <li><i class="fas fa-check"></i> PLC and automation trainers</li>
+              <li><i class="fas fa-check"></i> Electronics lab with oscilloscopes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Library -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/library.jpg" alt="Library">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-book"></i> Library</h3>
+            <p>Rich collection of technical books, journals, and digital resources to support academic growth.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> 10,000+ technical books</li>
+              <li><i class="fas fa-check"></i> National and international journals</li>
+              <li><i class="fas fa-check"></i> Digital library access</li>
+              <li><i class="fas fa-check"></i> Quiet reading area</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Drawing Hall -->
+        <div class="facility-card">
+          <div class="facility-image">
+            <img src="../assets/img/facilities/drawing-hall.jpg" alt="Drawing Hall">
+          </div>
+          <div class="facility-content">
+            <h3><i class="fas fa-drafting-compass"></i> Drawing Hall</h3>
+            <p>Spacious drawing halls equipped with modern drafting tables for engineering design practice.</p>
+            <ul class="facility-features">
+              <li><i class="fas fa-check"></i> 2 large drawing halls</li>
+              <li><i class="fas fa-check"></i> Modern drafting tables</li>
+              <li><i class="fas fa-check"></i> CAD software workstations</li>
+              <li><i class="fas fa-check"></i> Model displays</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Statistics Section -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <i class="fas fa-flask"></i>
+              <h3>12+</h3>
+              <p>Labs & Workshops</p>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-desktop"></i>
+              <h3>150+</h3>
+              <p>Computer Systems</p>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-book"></i>
+              <h3>10,000+</h3>
+              <p>Library Books</p>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-wifi"></i>
+              <h3>24/7</h3>
+              <p>Internet Access</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Library Section (Detailed) -->
+      <section class="library-section">
+        <div class="container">
+          <div class="library-grid">
+            <div class="library-content">
+              <h2>Central Library</h2>
+              <p>The college library is a hub of knowledge with a vast collection of technical books, reference materials, and digital resources. It provides a conducive environment for self-study and research.</p>
+              <ul class="library-features">
+                <li><i class="fas fa-check-circle"></i> Over 10,000 books on engineering and technology</li>
+                <li><i class="fas fa-check-circle"></i> National and international journals and magazines</li>
+                <li><i class="fas fa-check-circle"></i> Digital library with online resources</li>
+                <li><i class="fas fa-check-circle"></i> Reference section for competitive exam preparation</li>
+                <li><i class="fas fa-check-circle"></i> Photocopying and printing facilities</li>
+                <li><i class="fas fa-check-circle"></i> Open Monday-Friday, 8:00 AM - 4:00 PM</li>
+              </ul>
+            </div>
+            <div>
+              <img src="../assets/img/facilities/library-large.jpg" alt="Central Library" style="width:100%; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

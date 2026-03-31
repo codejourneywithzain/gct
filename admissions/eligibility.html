@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eligibility Criteria – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Check eligibility criteria for DAE programs at Government College of Technology Layyah. Minimum qualifications, age limit, and program-specific requirements.">
+  <meta property="og:title" content="Eligibility Criteria – GCT Layyah">
+  <meta property="og:description" content="Find out if you qualify for admission to DAE programs at GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/admissions/eligibility">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Eligibility page specific styles */
+    .eligibility-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      border-left: 5px solid var(--green);
+      transition: var(--transition);
+    }
+    
+    .eligibility-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .eligibility-card h3 {
+      color: var(--navy);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .eligibility-card h3 i {
+      color: var(--green);
+    }
+    
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .program-box {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-bottom: 3px solid var(--green);
+    }
+    
+    .program-box h4 {
+      color: var(--green);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .program-box ul {
+      list-style: none;
+    }
+    
+    .program-box ul li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .program-box ul li i {
+      color: var(--green);
+      font-size: 0.9rem;
+    }
+    
+    /* Table overflow fix */
+    .table-responsive {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+    }
+    
+    .age-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 8px;
+      min-width: 600px;
+    }
+    
+    .age-table th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    .age-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .age-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .info-box {
+      background: #e8f4e8;
+      border-left: 5px solid var(--green);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    
+    .info-box i {
+      color: var(--green);
+      margin-right: 0.5rem;
+    }
+    
+    .merit-formula {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+    
+    .formula-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .formula-item .percentage {
+      background: var(--green);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      min-width: 80px;
+      text-align: center;
+    }
+    
+    /* FAQ Styles */
+    .faq-item {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      border: 1px solid #eee;
+      transition: var(--transition);
+    }
+    
+    .faq-item:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .faq-item h4 {
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+    }
+    
+    .faq-item h4 i {
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-item.active h4 i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      margin-top: 1rem;
+      color: #555;
+      display: none;
+    }
+    
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    
+    /* Responsive fixes */
+    @media (max-width: 768px) {
+      .program-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .formula-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 0.8rem;
+      }
+      
+      .formula-item .percentage {
+        min-width: auto;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="admission-process.html">Admission Process</a>
+          <a href="eligibility.html">Eligibility Criteria</a>
+          <a href="fee-structure.html">Fee Structure</a>
+          <a href="apply-online.html">Apply Online</a>
+          <a href="prospectus.html">Prospectus</a>
+          <a href="merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Eligibility Criteria</h1>
+      <p>Check if you qualify for admission to DAE programs</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Quick Summary Card -->
+      <div class="eligibility-card">
+        <h3><i class="fas fa-clipboard-check"></i> Minimum Requirements</h3>
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">To be eligible for admission to any DAE program at GCT Layyah, candidates must meet the following basic criteria:</p>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> <strong>Educational:</strong> Matriculation (Science) with at least 45% marks from any recognized board</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> <strong>Age:</strong> 14 to 21 years (relaxation as per government policy)</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> <strong>Domicile:</strong> Punjab domicile (preference for local candidates)</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> <strong>Gender:</strong> Both male and female candidates can apply</li>
+        </ul>
+      </div>
+
+      <!-- Program-wise Eligibility -->
+      <h2 style="color: var(--navy); font-size: 2rem; margin: 3rem 0 1.5rem;">Program-wise Eligibility</h2>
+      
+      <div class="program-grid">
+        <div class="program-box">
+          <h4><i class="fas fa-laptop-code"></i> DAE CIT</h4>
+          <ul>
+            <li><i class="fas fa-angle-right"></i> Matric Science with 45% marks</li>
+            <li><i class="fas fa-angle-right"></i> Mathematics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Physics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Chemistry / Computer Science (preferred)</li>
+            <li><i class="fas fa-angle-right"></i> Additional aptitude test may be conducted</li>
+          </ul>
+        </div>
+        
+        <div class="program-box">
+          <h4><i class="fas fa-cogs"></i> DAE Mechanical</h4>
+          <ul>
+            <li><i class="fas fa-angle-right"></i> Matric Science with 45% marks</li>
+            <li><i class="fas fa-angle-right"></i> Mathematics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Physics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Chemistry preferred</li>
+            <li><i class="fas fa-angle-right"></i> Workshop experience (plus point)</li>
+          </ul>
+        </div>
+        
+        <div class="program-box">
+          <h4><i class="fas fa-draw-polygon"></i> DAE Civil</h4>
+          <ul>
+            <li><i class="fas fa-angle-right"></i> Matric Science with 45% marks</li>
+            <li><i class="fas fa-angle-right"></i> Mathematics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Physics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Chemistry / Drawing (preferred)</li>
+            <li><i class="fas fa-angle-right"></i> Good physical fitness</li>
+          </ul>
+        </div>
+        
+        <div class="program-box">
+          <h4><i class="fas fa-bolt"></i> DAE Electrical</h4>
+          <ul>
+            <li><i class="fas fa-angle-right"></i> Matric Science with 45% marks</li>
+            <li><i class="fas fa-angle-right"></i> Mathematics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Physics compulsory</li>
+            <li><i class="fas fa-angle-right"></i> Chemistry / Electronics (preferred)</li>
+            <li><i class="fas fa-angle-right"></i> Basic knowledge of electrical circuits</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Age Limit Details - FIXED with responsive table -->
+      <div class="eligibility-card">
+        <h3><i class="fas fa-calendar-alt"></i> Age Limit Details</h3>
+        <div class="table-responsive">
+          <table class="age-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Minimum Age</th>
+                <th>Maximum Age</th>
+                <th>Relaxation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>General</td>
+                <td>14 years</td>
+                <td>21 years</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Special Persons</td>
+                <td>14 years</td>
+                <td>24 years</td>
+                <td>3 years</td>
+              </tr>
+              <tr>
+                <td>Sports / Hafiz-e-Quran</td>
+                <td>14 years</td>
+                <td>23 years</td>
+                <td>2 years</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 1rem; color: #666;"><i class="fas fa-info-circle"></i> Age will be calculated as on 31st December of the admission year.</p>
+      </div>
+
+      <!-- Merit Calculation - FIXED responsive formula -->
+      <div class="merit-formula">
+        <h3 style="color: var(--navy); margin-bottom: 1.5rem;"><i class="fas fa-calculator"></i> Merit Calculation Formula</h3>
+        
+        <div class="formula-item">
+          <span class="percentage">60%</span>
+          <span>Matriculation marks</span>
+        </div>
+        <div class="formula-item">
+          <span class="percentage">20%</span>
+          <span>Entry test score (if applicable)</span>
+        </div>
+        <div class="formula-item">
+          <span class="percentage">10%</span>
+          <span>Hafiz-e-Quran (certified)</span>
+        </div>
+        <div class="formula-item">
+          <span class="percentage">10%</span>
+          <span>Sports / extracurricular achievements</span>
+        </div>
+        
+        <p style="margin-top: 1.5rem; background: white; padding: 1rem; border-radius: 5px;"><strong>Note:</strong> In case of tie, older candidates will be preferred.</p>
+      </div>
+
+      <!-- Special Quotas -->
+      <div class="info-box">
+        <h4 style="color: var(--navy); margin-bottom: 1rem;"><i class="fas fa-star"></i> Special Quotas</h4>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> <strong>5%</strong> quota for disabled persons</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> <strong>5%</strong> quota for children of government employees</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> <strong>2%</strong> quota for sportsmen</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> Reserved seats for minorities as per government policy</li>
+        </ul>
+      </div>
+
+      <!-- Ineligibility Conditions -->
+      <div class="eligibility-card">
+        <h3><i class="fas fa-ban" style="color: #dc3545;"></i> Ineligibility Conditions</h3>
+        <p>Candidates will be considered ineligible if:</p>
+        <ul style="list-style: none; margin-top: 1rem;">
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-times-circle" style="color: #dc3545; margin-right: 10px;"></i> Less than 45% marks in Matriculation</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-times-circle" style="color: #dc3545; margin-right: 10px;"></i> Age below 14 or above 21 years (without relaxation)</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-times-circle" style="color: #dc3545; margin-right: 10px;"></i> Failed in any subject of Matriculation</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-times-circle" style="color: #dc3545; margin-right: 10px;"></i> Submitted forged or fake documents</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-times-circle" style="color: #dc3545; margin-right: 10px;"></i> Already enrolled in another DAE program</li>
+        </ul>
+      </div>
+
+      <!-- FAQ Section -->
+      <h2 style="color: var(--navy); font-size: 2rem; margin: 3rem 0 1.5rem;">Frequently Asked Questions</h2>
+      
+      <div class="faq-item">
+        <h4>Can I apply with Arts group? <i class="fas fa-chevron-down"></i></h4>
+        <div class="faq-answer">No, only Science group candidates with Mathematics, Physics, and Chemistry are eligible for DAE programs.</div>
+      </div>
+      
+      <div class="faq-item">
+        <h4>Is there any age relaxation? <i class="fas fa-chevron-down"></i></h4>
+        <div class="faq-answer">Yes, 3 years relaxation for special persons, 2 years for Hafiz-e-Quran and outstanding sportsmen.</div>
+      </div>
+      
+      <div class="faq-item">
+        <h4>Can I apply for multiple programs? <i class="fas fa-chevron-down"></i></h4>
+        <div class="faq-answer">Yes, you can apply for up to three programs. Separate forms and fees are required.</div>
+      </div>
+      
+      <div class="faq-item">
+        <h4>Is entry test mandatory? <i class="fas fa-chevron-down"></i></h4>
+        <div class="faq-answer">Entry test is conducted only if the number of applicants exceeds available seats. Otherwise, merit is based on Matric marks.</div>
+      </div>
+
+      <!-- Call to Action -->
+      <div style="text-align: center; margin: 4rem 0 2rem;">
+        <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">If you meet the eligibility criteria, start your application now!</p>
+        <a href="apply-online.html" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;">
+          <i class="fas fa-arrow-right" style="margin-right: 10px;"></i> Apply Online
+        </a>
+        <p style="margin-top: 1rem;">or <a href="admission-process.html" style="color: var(--green);">review admission process</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    // FAQ Toggle Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      faqItems.forEach(item => {
+        item.addEventListener('click', function() {
+          this.classList.toggle('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

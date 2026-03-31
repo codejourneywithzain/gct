@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAE CIT – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="DAE in Computer Information Technology (CIT) at Government College of Technology Layyah. 3-year diploma covering programming, networking, web development, and database.">
+  <meta property="og:title" content="DAE CIT Program – GCT Layyah">
+  <meta property="og:description" content="Complete details of DAE CIT program: curriculum, eligibility, career opportunities, and more.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/programs/dae-cit">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Program page specific styles */
+    .program-hero {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 6rem 1rem 4rem;
+      margin-top: 70px;
+      text-align: center;
+    }
+    
+    .program-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .program-hero p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .program-overview {
+      padding: 4rem 0;
+      background: var(--white);
+    }
+    
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .overview-content h2 {
+      color: var(--navy);
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .overview-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .overview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .stat-box {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-box i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-box h3 {
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    
+    .stat-box p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .details-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .detail-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .detail-card i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .detail-card h3 {
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    
+    .detail-card p {
+      color: #555;
+    }
+    
+    .curriculum-section {
+      padding: 4rem 0;
+      background: white;
+    }
+    
+    .year-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .year-tab {
+      background: var(--gray);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    
+    .year-tab:hover {
+      background: var(--green);
+      color: white;
+    }
+    
+    .year-tab.active {
+      background: var(--navy);
+      color: white;
+    }
+    
+    /* Table overflow fix */
+    .table-responsive {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .subjects-table {
+      display: none;
+    }
+    
+    .subjects-table.active {
+      display: block;
+    }
+    
+    .subjects-table table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      min-width: 600px; /* ensures table scrolls on mobile */
+    }
+    
+    .subjects-table th {
+      background: var(--navy);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    .subjects-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .subjects-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .career-section {
+      background: var(--gray);
+      padding: 4rem 0;
+    }
+    
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .career-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    
+    .career-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .career-item i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .career-item h3 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    
+    .career-item p {
+      color: #666;
+    }
+    
+    .fee-box {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    
+    .fee-amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+    
+    .cta-section {
+      text-align: center;
+      padding: 4rem 0;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .overview-grid,
+      .details-grid,
+      .career-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .overview-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .year-tabs {
+        gap: 0.3rem;
+      }
+      
+      .year-tab {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="programs.html">All Programs</a>
+          <a href="dae-cit.html">DAE CIT</a>
+          <a href="dae-mechanical.html">DAE Mechanical</a>
+          <a href="dae-civil.html">DAE Civil</a>
+          <a href="dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- Program Hero -->
+  <section class="program-hero">
+    <div class="container">
+      <h1>DAE Computer Information Technology</h1>
+      <p>3-Year Diploma Program | PBTE Approved | 60 Seats</p>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section class="program-overview">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-content">
+          <h2>Program Overview</h2>
+          <p>Diploma of Associate Engineer (DAE) in Computer Information Technology (CIT) is a three-year program designed to equip students with practical skills in software development, networking, web technologies, and database management.</p>
+          <p>The curriculum is developed in consultation with industry experts and approved by the Punjab Board of Technical Education (PBTE). Graduates are prepared for immediate employment in the IT industry or for further studies.</p>
+          
+          <div class="overview-stats">
+            <div class="stat-box">
+              <i class="fas fa-clock"></i>
+              <h3>3 Years</h3>
+              <p>Duration (6 Semesters)</p>
+            </div>
+            <div class="stat-box">
+              <i class="fas fa-users"></i>
+              <h3>60</h3>
+              <p>Annual Intake</p>
+            </div>
+            <div class="stat-box">
+              <i class="fas fa-certificate"></i>
+              <h3>PBTE</h3>
+              <p>Board Approved</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="../assets/img/programs/cit-lab.jpg" alt="CIT Lab" style="width:100%; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Details -->
+  <section class="details-section">
+    <div class="container">
+      <h2 style="color: var(--navy); text-align: center; margin-bottom: 3rem;">Program Details</h2>
+      <div class="details-grid">
+        <div class="detail-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h3>Eligibility</h3>
+          <p>Matriculation (Science) with at least 45% marks. Mathematics, Physics, and Chemistry/Computer Science are compulsory.</p>
+        </div>
+        <div class="detail-card">
+          <i class="fas fa-clock"></i>
+          <h3>Duration & Structure</h3>
+          <p>3 years (6 semesters). Includes theory, practical labs, and industrial training.</p>
+        </div>
+        <div class="detail-card">
+          <i class="fas fa-rupee-sign"></i>
+          <h3>Fee Structure</h3>
+          <p>Approx. Rs. 22,000 per year. Scholarships available for merit/need-based students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum Section (with tabs) -->
+  <section class="curriculum-section">
+    <div class="container">
+      <h2 style="color: var(--navy); text-align: center; margin-bottom: 1rem;">Curriculum (Course Outline)</h2>
+      <p style="text-align: center; color: #555; max-width: 700px; margin: 0 auto 2rem;">Approved by PBTE Lahore. Updated as per modern industry requirements.</p>
+
+      <!-- Year Tabs -->
+      <div class="year-tabs">
+        <button class="year-tab active" onclick="showYear(1, this)">1st Year</button>
+        <button class="year-tab" onclick="showYear(2, this)">2nd Year</button>
+        <button class="year-tab" onclick="showYear(3, this)">3rd Year</button>
+      </div>
+
+      <!-- 1st Year Subjects -->
+      <div id="year1" class="subjects-table active">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Theory Hours</th>
+                <th>Practical Hours</th>
+                <th>Credit Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>CIT-111</td><td>Fundamentals of IT</td><td>2</td><td>2</td><td>3</td></tr>
+              <tr><td>CIT-112</td><td>Programming Fundamentals (C++)</td><td>2</td><td>3</td><td>3</td></tr>
+              <tr><td>CIT-113</td><td>Computer Applications</td><td>1</td><td>2</td><td>2</td></tr>
+              <tr><td>GEN-111</td><td>English I</td><td>2</td><td>0</td><td>2</td></tr>
+              <tr><td>GEN-112</td><td>Applied Mathematics I</td><td>3</td><td>0</td><td>3</td></tr>
+              <tr><td>GEN-113</td><td>Physics</td><td>2</td><td>2</td><td>3</td></tr>
+              <tr><td>GEN-114</td><td>Islamic Studies / Ethics</td><td>1</td><td>0</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2nd Year Subjects -->
+      <div id="year2" class="subjects-table">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Theory Hours</th>
+                <th>Practical Hours</th>
+                <th>Credit Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>CIT-211</td><td>Object Oriented Programming (Java)</td><td>2</td><td>3</td><td>3</td></tr>
+              <tr><td>CIT-212</td><td>Database Systems</td><td>2</td><td>2</td><td>3</td></tr>
+              <tr><td>CIT-213</td><td>Web Development (HTML/CSS/JS)</td><td>1</td><td>3</td><td>2</td></tr>
+              <tr><td>CIT-214</td><td>Computer Networks</td><td>2</td><td>2</td><td>3</td></tr>
+              <tr><td>GEN-211</td><td>English II</td><td>2</td><td>0</td><td>2</td></tr>
+              <tr><td>GEN-212</td><td>Applied Mathematics II</td><td>3</td><td>0</td><td>3</td></tr>
+              <tr><td>GEN-213</td><td>Pakistan Studies</td><td>1</td><td>0</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3rd Year Subjects -->
+      <div id="year3" class="subjects-table">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Theory Hours</th>
+                <th>Practical Hours</th>
+                <th>Credit Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>CIT-311</td><td>Web Application Development (PHP/MySQL)</td><td>2</td><td>3</td><td>3</td></tr>
+              <tr><td>CIT-312</td><td>System Analysis & Design</td><td>2</td><td>1</td><td>2</td></tr>
+              <tr><td>CIT-313</td><td>Network Administration</td><td>1</td><td>2</td><td>2</td></tr>
+              <tr><td>CIT-314</td><td>Mobile App Development</td><td>1</td><td>3</td><td>2</td></tr>
+              <tr><td>CIT-315</td><td>Project</td><td>0</td><td>6</td><td>3</td></tr>
+              <tr><td>GEN-311</td><td>Technical Report Writing</td><td>2</td><td>0</td><td>2</td></tr>
+              <tr><td>GEN-312</td><td>Industrial Management</td><td>2</td><td>0</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Opportunities -->
+  <section class="career-section">
+    <div class="container">
+      <h2 style="color: var(--navy); text-align: center; margin-bottom: 1rem;">Career Opportunities</h2>
+      <p style="text-align: center; color: #555; max-width: 700px; margin: 0 auto 3rem;">Graduates can work in various IT roles in public and private sectors. Some popular career paths:</p>
+      
+      <div class="career-grid">
+        <div class="career-item">
+          <i class="fas fa-code"></i>
+          <h3>Software Developer</h3>
+          <p>Design and develop applications for web, desktop, and mobile platforms.</p>
+        </div>
+        <div class="career-item">
+          <i class="fas fa-network-wired"></i>
+          <h3>Network Administrator</h3>
+          <p>Manage and maintain computer networks for organizations.</p>
+        </div>
+        <div class="career-item">
+          <i class="fas fa-database"></i>
+          <h3>Database Administrator</h3>
+          <p>Manage databases, ensure data integrity and security.</p>
+        </div>
+        <div class="career-item">
+          <i class="fas fa-globe"></i>
+          <h3>Web Developer</h3>
+          <p>Create and maintain websites and web applications.</p>
+        </div>
+        <div class="career-item">
+          <i class="fas fa-laptop"></i>
+          <h3>IT Support Specialist</h3>
+          <p>Provide technical support and troubleshooting.</p>
+        </div>
+        <div class="career-item">
+          <i class="fas fa-robot"></i>
+          <h3>Software Quality Assurance</h3>
+          <p>Test software applications to ensure quality and performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fee Summary -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div class="fee-box">
+        <i class="fas fa-rupee-sign" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+        <h3 style="color: white;">Annual Fee</h3>
+        <div class="fee-amount">~ Rs. 22,000</div>
+        <p style="opacity: 0.9;">(Including admission, tuition, lab, and examination fees)</p>
+        <p style="margin-top: 1rem;">* Scholarships and need-based financial aid available</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 style="color: var(--navy);">Ready to Start Your IT Career?</h2>
+      <p style="font-size: 1.2rem; color: #555; margin: 1rem 0;">Apply now for DAE CIT at GCT Layyah</p>
+      <div class="cta-buttons">
+        <a href="../admissions/apply-online.html" class="btn-primary">Apply Online</a>
+        <a href="../admissions/admission-process.html" class="btn-secondary">Admission Process</a>
+        <a href="../contact/contact.html" class="btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    // Year tabs functionality - FIXED VERSION
+    function showYear(year, clickedTab) {
+      // Hide all year tables
+      document.getElementById('year1').classList.remove('active');
+      document.getElementById('year2').classList.remove('active');
+      document.getElementById('year3').classList.remove('active');
+      
+      // Show selected year
+      document.getElementById('year' + year).classList.add('active');
+      
+      // Remove active class from all tabs
+      document.querySelectorAll('.year-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Add active class to clicked tab
+      clickedTab.classList.add('active');
+    }
+  </script>
+</body>
+</html>

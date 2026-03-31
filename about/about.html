@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – GCT Layyah</title>
+  
+  <meta name="description" content="Learn about Government College of Technology Layyah. Our history, mission, vision, and message from the principal.">
+  <meta property="og:title" content="About Us – GCT Layyah">
+  <meta property="og:description" content="Discover the history, mission, and leadership of GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/about">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* About page styles */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin: 3rem 0;
+    }
+    
+    .about-grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .mission-vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    
+    .mission-box, .vision-box {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--green);
+      transition: var(--transition);
+    }
+    
+    .mission-box:hover, .vision-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .mission-box h3, .vision-box h3 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .principal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin: 3rem 0;
+    }
+    
+    .principal-grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 4rem 0;
+      text-align: center;
+    }
+    
+    .stat-item {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 10px;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    
+    .stat-label {
+      color: var(--navy);
+      font-weight: 600;
+    }
+    
+    @media (max-width: 768px) {
+      .about-grid, .principal-grid, .mission-vision, .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (same as index but paths adjusted with ../) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>About Us</h1>
+      <p>Empowering students with technical excellence and professional skills since 1995.</p>
+    </div>
+  </section>
+
+  <!-- HISTORY SECTION -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <h2 style="color: var(--navy); font-size: 2rem; margin-bottom: 1.5rem;">Our History</h2>
+          <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.8;">Government College of Technology Layyah was established in 1995 with a vision to provide quality technical education in the region. Initially started with two programs, the college has grown exponentially over the years.</p>
+          <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.8;">Today, GCT Layyah stands as one of the premier technical institutes in Punjab, offering DAE programs in four major technologies under the umbrella of TEVTA and affiliated with PBTE Lahore.</p>
+          <p style="font-size: 1.1rem; line-height: 1.8;">Thousands of graduates have passed through these halls, contributing to Pakistan's industrial and economic development as skilled technicians, supervisors, and entrepreneurs.</p>
+        </div>
+        <div>
+          <img src="../assets/img/about-college.jpg" alt="GCT Layyah Historical Building" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section style="background: var(--gray); padding: 4rem 0;">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">28+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5000+</div>
+          <div class="stat-label">Alumni</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4</div>
+          <div class="stat-label">DAE Programs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div class="mission-vision">
+        <div class="mission-box">
+          <h3><i class="fas fa-bullseye" style="color: var(--green); margin-right: 10px;"></i> Our Mission</h3>
+          <p style="font-size: 1.1rem; line-height: 1.8;">To provide high-quality technical education that prepares students for industry demands and national development. We strive to create skilled professionals who can contribute effectively to the economic growth of Pakistan.</p>
+        </div>
+        <div class="vision-box">
+          <h3><i class="fas fa-eye" style="color: var(--green); margin-right: 10px;"></i> Our Vision</h3>
+          <p style="font-size: 1.1rem; line-height: 1.8;">To become a center of excellence in technical education, innovation, and professional training. We aim to be recognized nationally for producing industry-ready technicians and leaders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPAL'S MESSAGE -->
+  <section style="background: var(--gray); padding: 4rem 0;">
+    <div class="container">
+      <h2 style="color: var(--navy); font-size: 2.2rem; text-align: center; margin-bottom: 3rem;">Principal's Message</h2>
+      <div class="principal-grid">
+        <div>
+          <img src="../assets/img/leadership/principal.jpg" alt="Principal GCT Layyah">
+        </div>
+        <div>
+          <div style="background: var(--white); padding: 2.5rem; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+            <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--green); opacity: 0.3; margin-bottom: 1rem;"></i>
+            <p style="font-size: 1.2rem; line-height: 1.8; font-style: italic; margin-bottom: 1.5rem;">"Welcome to Government College of Technology Layyah. Our mission is to equip students with modern technical skills and moral values. We focus on discipline, innovation, and career development. Our dedicated faculty and state-of-the-art facilities ensure that every student gets the best possible education and training.</p>
+            <p style="font-size: 1.2rem; line-height: 1.8; font-style: italic; margin-bottom: 2rem;">We are committed to shaping the future of our students and contributing to the nation's progress through quality technical education."</p>
+            <h3 style="color: var(--green); font-size: 1.3rem;">Engr. Muhammad Ali</h3>
+            <p style="color: var(--navy); font-weight: 600;">Principal, GCT Layyah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER (same as index with ../ paths) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

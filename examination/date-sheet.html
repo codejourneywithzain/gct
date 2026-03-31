@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Sheet – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Download examination date sheets from PBTE website or get from college office at Government College of Technology Layyah.">
+  <meta property="og:title" content="Date Sheet – GCT Layyah">
+  <meta property="og:description" content="Get date sheets from PBTE website or college examination office.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/examination/date-sheet">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Date sheet page specific styles */
+    .pbte-card {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .pbte-card i {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .pbte-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .pbte-card p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    .pbte-button {
+      display: inline-block;
+      background: white;
+      color: #2c3e50;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    
+    .pbte-button:hover {
+      background: transparent;
+      color: white;
+      border-color: white;
+    }
+    
+    .pbte-button i {
+      font-size: 1.2rem;
+      margin-right: 0.5rem;
+    }
+    
+    .office-card {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .office-card i {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .office-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .office-card p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    .contact-details {
+      background: white;
+      color: #333;
+      padding: 1.5rem;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      padding: 0.5rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+    
+    .contact-item i {
+      font-size: 1.2rem;
+      color: var(--green);
+      width: 25px;
+    }
+    
+    .info-box {
+      background: #e8f4e8;
+      border-left: 5px solid var(--green);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .info-box i {
+      font-size: 2rem;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .option-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .option-card i {
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    
+    .option-card h3 {
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    
+    .option-card p {
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    
+    .option-link {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .option-link:hover {
+      background: #094d1b;
+    }
+    
+    .procedure-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .step-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .options-grid,
+      .procedure-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="examination.html">Examination</a>
+          <a href="date-sheet.html">Date Sheet</a>
+          <a href="results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Examination Date Sheet</h1>
+      <p>Download date sheets from PBTE website or get from college office</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Information Box -->
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <h3>Two Ways to Get Your Date Sheet</h3>
+        <p>You can download date sheets from PBTE official website or visit college examination office.</p>
+      </div>
+
+      <!-- Two Options -->
+      <div class="options-grid">
+        <!-- Option 1: PBTE Website -->
+        <div class="option-card">
+          <i class="fas fa-globe"></i>
+          <h3>PBTE Official Website</h3>
+          <p>Download date sheets directly from Punjab Board of Technical Education website. Available for all DAE programs.</p>
+          <a href="https://www.pbte.edu.pk/" target="_blank" class="option-link">
+            <i class="fas fa-external-link-alt"></i> Visit PBTE Website
+          </a>
+        </div>
+        
+        <!-- Option 2: College Office -->
+        <div class="option-card">
+          <i class="fas fa-building"></i>
+          <h3>College Examination Office</h3>
+          <p>Visit the college examination office during working hours to collect your printed date sheet.</p>
+          <a href="#college-office" class="option-link">
+            <i class="fas fa-arrow-down"></i> See Details
+          </a>
+        </div>
+      </div>
+
+      <!-- PBTE Card (Detailed) -->
+      <div class="pbte-card">
+        <i class="fas fa-download"></i>
+        <h2>Download from PBTE Website</h2>
+        <p>Visit the official PBTE website and navigate to "Date Sheets" section to download your examination schedule.</p>
+        <a href="https://www.pbte.edu.pk/" target="_blank" class="pbte-button">
+          <i class="fas fa-external-link-alt"></i> Go to PBTE Website
+        </a>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">Direct link: pbte.edu.pk → Examination → Date Sheets</p>
+      </div>
+
+      <!-- College Office Card (Detailed) -->
+      <div id="college-office" class="office-card">
+        <i class="fas fa-building"></i>
+        <h2>College Examination Office</h2>
+        <p>Visit the examination office during working hours to collect your date sheet</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span><strong>Location:</strong> Ground Floor, Main Building, GCT Layyah</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span><strong>Phone:</strong> +92 300 0000000</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span><strong>Email:</strong> examination@gctlayyah.edu.pk</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span><strong>Office Hours:</strong> Monday-Friday, 9:00 AM - 2:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Download from PBTE -->
+      <h2 style="color: var(--navy); text-align: center; margin: 3rem 0 2rem;">How to Download from PBTE Website</h2>
+      
+      <div class="procedure-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <i class="fas fa-globe" style="font-size: 2rem; color: var(--green); margin-bottom: 1rem;"></i>
+          <h3>Visit PBTE Website</h3>
+          <p>Go to <strong>www.pbte.edu.pk</strong> and click on "Examination" section.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <i class="fas fa-calendar-alt" style="font-size: 2rem; color: var(--green); margin-bottom: 1rem;"></i>
+          <h3>Select Date Sheets</h3>
+          <p>Click on "Date Sheets" and select your program (DAE CIT, Mechanical, Civil, Electrical).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <i class="fas fa-file-pdf" style="font-size: 2rem; color: var(--green); margin-bottom: 1rem;"></i>
+          <h3>Download PDF</h3>
+          <p>Download the PDF file and print it for your examination record.</p>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div style="background: var(--white); padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 2rem 0;">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;">Important Notes</h3>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Date sheets are officially issued by Punjab Board of Technical Education (PBTE) Lahore.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Date sheets are usually available 2-3 weeks before the commencement of examinations.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> In case of any discrepancy, contact the college examination office immediately.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Mobile phones and electronic devices are strictly prohibited in the examination hall.</li>
+        </ul>
+      </div>
+
+      <!-- Contact CTA -->
+      <div style="text-align: center; margin: 3rem 0;">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">Need help finding your date sheet?</p>
+        <a href="../contact/contact.html" class="btn-primary">Contact Examination Office</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER (with PBTE and TEVTA links) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

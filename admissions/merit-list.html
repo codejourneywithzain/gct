@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merit Lists by Department – GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Department-wise merit lists for DAE programs at Government College of Technology Layyah. Download PDF merit lists for CIT, Mechanical, Civil, and Electrical.">
+  <meta property="og:title" content="Department Merit Lists – GCT Layyah">
+  <meta property="og:description" content="Download PDF merit lists for all DAE programs at GCT Layyah.">
+  <meta property="og:image" content="../assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/admissions/merit-list">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Merit list page specific styles */
+    .department-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      border-left: 5px solid var(--green);
+      transition: var(--transition);
+    }
+    
+    .department-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .department-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--gray);
+      padding-bottom: 1rem;
+    }
+    
+    .department-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    
+    .department-title h3 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    .department-title p {
+      color: #666;
+    }
+    
+    .merit-list-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .merit-tab {
+      background: var(--gray);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    
+    .merit-tab:hover {
+      background: var(--green);
+      color: white;
+    }
+    
+    .merit-tab.active {
+      background: var(--navy);
+      color: white;
+    }
+    
+    .pdf-list {
+      margin: 1.5rem 0;
+    }
+    
+    .pdf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--gray);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      transition: var(--transition);
+    }
+    
+    .pdf-item:hover {
+      background: #e8f4e8;
+    }
+    
+    .pdf-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .pdf-info i {
+      font-size: 2rem;
+      color: #dc3545;
+    }
+    
+    .pdf-details h4 {
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    
+    .pdf-details span {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .pdf-download {
+      background: var(--green);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .pdf-download:hover {
+      background: #094d1b;
+    }
+    
+    .notice-board {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+    
+    .instruction-box {
+      background: #e8f4e8;
+      border-left: 5px solid var(--green);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      .pdf-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .pdf-download {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="admission-process.html">Admission Process</a>
+          <a href="eligibility.html">Eligibility Criteria</a>
+          <a href="fee-structure.html">Fee Structure</a>
+          <a href="apply-online.html">Apply Online</a>
+          <a href="prospectus.html">Prospectus</a>
+          <a href="merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Merit Lists 2026</h1>
+      <p>Department-wise PDF merit lists for DAE programs</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Notice Board -->
+      <div class="notice-board">
+        <h2 style="color: white; margin-bottom: 1rem;"><i class="fas fa-bullhorn"></i> Latest Announcement</h2>
+        <p style="font-size: 1.2rem;">First merit lists for all departments have been uploaded. Selected candidates must complete enrollment by 20 August 2026.</p>
+      </div>
+
+      <!-- DAE CIT Department -->
+      <div class="department-card">
+        <div class="department-header">
+          <div class="department-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <div class="department-title">
+            <h3>DAE Computer Information Technology (CIT)</h3>
+            <p>First Merit List published on 15 August 2026</p>
+          </div>
+        </div>
+
+        <!-- Merit List Tabs -->
+        <div class="merit-list-tabs" id="citTabs">
+          <button class="merit-tab active" onclick="showDeptList('cit', 'first')">First Merit</button>
+          <button class="merit-tab" onclick="showDeptList('cit', 'second')">Second Merit</button>
+          <button class="merit-tab" onclick="showDeptList('cit', 'third')">Third Merit</button>
+          <button class="merit-tab" onclick="showDeptList('cit', 'waiting')">Waiting List</button>
+        </div>
+
+        <!-- PDF Lists Container -->
+        <div id="cit-first" class="pdf-list">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE CIT - First Merit List 2026</h4>
+                <span><i class="far fa-calendar"></i> Published: 15 August 2026 |  1.2 MB |  60 Seats</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Downloading CIT First Merit List PDF...')">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+          
+          
+        </div>
+
+        <div id="cit-second" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE CIT - Second Merit List 2026</h4>
+                <span><i class="far fa-calendar"></i> Published: 25 August 2026 (Expected)</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">
+              <i class="fas fa-download"></i> Not Available Yet
+            </a>
+          </div>
+        </div>
+
+        <div id="cit-third" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE CIT - Third Merit List 2026</h4>
+                <span>Will be published after second merit</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">
+              <i class="fas fa-download"></i> Not Available Yet
+            </a>
+          </div>
+        </div>
+
+        <div id="cit-waiting" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE CIT - Waiting List 2026</h4>
+                <span>For candidates who may get seats after withdrawals</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">
+              <i class="fas fa-download"></i> Not Available Yet
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAE Mechanical Department -->
+      <div class="department-card">
+        <div class="department-header">
+          <div class="department-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <div class="department-title">
+            <h3>DAE Mechanical Technology</h3>
+            <p>First Merit List published on 15 August 2026</p>
+          </div>
+        </div>
+
+        <div class="merit-list-tabs" id="mechTabs">
+          <button class="merit-tab active" onclick="showDeptList('mech', 'first')">First Merit</button>
+          <button class="merit-tab" onclick="showDeptList('mech', 'second')">Second Merit</button>
+          <button class="merit-tab" onclick="showDeptList('mech', 'third')">Third Merit</button>
+          <button class="merit-tab" onclick="showDeptList('mech', 'waiting')">Waiting List</button>
+        </div>
+
+        <div id="mech-first" class="pdf-list">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Mechanical - First Merit List 2026</h4>
+                <span><i class="far fa-calendar"></i> Published: 15 August 2026 | 1.1 MB | 60 Seats</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Downloading Mechanical First Merit List PDF...')">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+
+        <div id="mech-second" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Mechanical - Second Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="mech-third" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Mechanical - Third Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="mech-waiting" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Mechanical - Waiting List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAE Civil Department -->
+      <div class="department-card">
+        <div class="department-header">
+          <div class="department-icon">
+            <i class="fas fa-draw-polygon"></i>
+          </div>
+          <div class="department-title">
+            <h3>DAE Civil Technology</h3>
+            <p>First Merit List published on 15 August 2026</p>
+          </div>
+        </div>
+
+        <div class="merit-list-tabs" id="civilTabs">
+          <button class="merit-tab active" onclick="showDeptList('civil', 'first')">First Merit</button>
+          <button class="merit-tab" onclick="showDeptList('civil', 'second')">Second Merit</button>
+          <button class="merit-tab" onclick="showDeptList('civil', 'third')">Third Merit</button>
+          <button class="merit-tab" onclick="showDeptList('civil', 'waiting')">Waiting List</button>
+        </div>
+
+        <div id="civil-first" class="pdf-list">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Civil - First Merit List 2026</h4>
+                <span><i class="far fa-calendar"></i> Published: 15 August 2026 | 1.0 MB | 60 Seats</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Downloading Civil First Merit List PDF...')">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+
+        <div id="civil-second" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Civil - Second Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="civil-third" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Civil - Third Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="civil-waiting" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Civil - Waiting List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAE Electrical Department -->
+      <div class="department-card">
+        <div class="department-header">
+          <div class="department-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="department-title">
+            <h3>DAE Electrical Technology</h3>
+            <p>First Merit List published on 15 August 2026</p>
+          </div>
+        </div>
+
+        <div class="merit-list-tabs" id="elecTabs">
+          <button class="merit-tab active" onclick="showDeptList('elec', 'first')">First Merit</button>
+          <button class="merit-tab" onclick="showDeptList('elec', 'second')">Second Merit</button>
+          <button class="merit-tab" onclick="showDeptList('elec', 'third')">Third Merit</button>
+          <button class="merit-tab" onclick="showDeptList('elec', 'waiting')">Waiting List</button>
+        </div>
+
+        <div id="elec-first" class="pdf-list">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Electrical - First Merit List 2026</h4>
+                <span><i class="far fa-calendar"></i> Published: 15 August 2026 | 1.1 MB | 60 Seats</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Downloading Electrical First Merit List PDF...')">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+
+        <div id="elec-second" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Electrical - Second Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="elec-third" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Electrical - Third Merit List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+
+        <div id="elec-waiting" class="pdf-list" style="display: none;">
+          <div class="pdf-item">
+            <div class="pdf-info">
+              <i class="fas fa-file-pdf"></i>
+              <div class="pdf-details">
+                <h4>DAE Electrical - Waiting List</h4>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <a href="#" class="pdf-download" onclick="alert('Coming soon...')">Not Available</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions Section -->
+      <div class="instruction-box">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Instructions for Selected Candidates</h3>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Download your department's merit list PDF and check your roll number.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Bring original documents for verification at the time of enrollment.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Pay the admission fee within the due date to confirm your seat.</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i> Waiting list candidates should keep checking for seat availability.</li>
+        </ul>
+      </div>
+
+      <!-- Important Dates -->
+      <div style="background: var(--white); padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 2rem 0;">
+        <h3 style="color: var(--navy); margin-bottom: 1.5rem;"><i class="fas fa-calendar-alt"></i> Important Dates</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+          <div><strong>First Merit:</strong> 15 Aug 2026</div>
+          <div><strong>Enrollment Last Date:</strong> 20 Aug 2026</div>
+          <div><strong>Second Merit:</strong> 25 Aug 2026</div>
+          <div><strong>Third Merit:</strong> 30 Aug 2026</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 0000000</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="../developer/developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script>
+    // Function to show/hide department merit lists
+    function showDeptList(dept, listType) {
+      // Hide all lists for this department
+      const lists = ['first', 'second', 'third', 'waiting'];
+      lists.forEach(type => {
+        const element = document.getElementById(`${dept}-${type}`);
+        if (element) element.style.display = 'none';
+      });
+      
+      // Show selected list
+      const selectedList = document.getElementById(`${dept}-${listType}`);
+      if (selectedList) selectedList.style.display = 'block';
+      
+      // Update active tab
+      const tabs = document.getElementById(`${dept}Tabs`).querySelectorAll('.merit-tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer – Zain Ul Abdeen | GCT Layyah</title>
+  <!-- SEO meta -->
+  <meta name="description"
+    content="Meet Zain Ul Abdeen, the passionate web developer and DAE CIT student behind the official website of Government College of Technology Layyah.">
+  <meta name="keywords"
+    content="Zain Ul Abdeen, web developer, GCT Layyah, DAE CIT, portfolio, frontend developer, Pakistan">
+  <meta name="author" content="Zain Ul Abdeen">
+
+  <!-- Open Graph / Social Media Meta -->
+  <meta property="og:title" content="Zain Ul Abdeen – Web Developer">
+  <meta property="og:description"
+    content="Meet the developer behind GCT Layyah's official website. Web Developer & DAE CIT Student.">
+  <meta property="og:image" content="../assets/img/developer/og-developer.jpg">
+  <meta property="og:url" content="https://www.gctlayyah.edu.pk/developer">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Zain">
+  <meta property="profile:last_name" content="Ul Abdeen">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zain Ul Abdeen – Web Developer">
+  <meta name="twitter:description" content="Meet the developer behind GCT Layyah's official website.">
+  <meta name="twitter:image" content="../assets/img/developer/og-developer.jpg">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    /* Developer page specific styles */
+    .developer-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+      padding: 7rem 1rem 4rem;
+    }
+
+    .developer-card {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      transition: transform 0.3s ease;
+    }
+
+    .developer-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Left side - Profile Image */
+    .developer-image {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      object-fit: cover;
+      object-position: top;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      border-color: white;
+    }
+
+    .developer-image h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .developer-image .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: white;
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* Right side - Details */
+    .developer-details {
+      padding: 3rem;
+    }
+
+    .developer-details h2 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .developer-details h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    .developer-details h3 {
+      color: var(--green);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .developer-details p {
+      color: #4a5568;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+      background: #e2e8f0;
+      transform: translateX(5px);
+    }
+
+    .info-item i {
+      width: 30px;
+      height: 30px;
+      background: var(--green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .info-item span {
+      color: #2d3748;
+      font-weight: 500;
+    }
+
+    .skills {
+      margin: 2rem 0;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: #edf2f7;
+      color: var(--navy);
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .skill-tag:hover {
+      background: var(--green);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .project-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-developer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-developer.primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-developer.primary:hover {
+      background: #094d1b;
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(11, 102, 35, 0.3);
+    }
+
+    .btn-developer.secondary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-developer.secondary:hover {
+      background: #0a1f3a;
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(10, 46, 92, 0.3);
+    }
+
+    .btn-developer.outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-developer.outline:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* Stats section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .stat-label {
+      color: #718096;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .developer-card {
+        grid-template-columns: 1fr;
+      }
+
+      .developer-image {
+        padding: 2rem;
+      }
+
+      .profile-img {
+        width: 150px;
+        height: 150px;
+      }
+
+      .developer-details {
+        padding: 2rem;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .project-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="../assets/img/logos/college-logo.png" alt="GCT Layyah Logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (with relative paths) -->
+  <header class="header">
+    <div class="logo">
+      <img src="../assets/img/logos/college-logo.png" alt="College Logo">
+      <div>
+        <h2>Government College of Technology</h2>
+        <p>Layyah</p>
+      </div>
+      <img src="../assets/img/logos/tevta-logo.png" alt="TEVTA Logo">
+    </div>
+
+    <nav id="navMenu" class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../about/about.html">About</a>
+
+      <!-- Admissions Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Admissions ▾</button>
+        <div class="dropdown-content">
+          <a href="../admissions/admission-process.html">Admission Process</a>
+          <a href="../admissions/eligibility.html">Eligibility Criteria</a>
+          <a href="../admissions/fee-structure.html">Fee Structure</a>
+          <a href="../admissions/apply-online.html">Apply Online</a>
+          <a href="../admissions/prospectus.html">Prospectus</a>
+          <a href="../admissions/merit-list.html">Merit List</a>
+        </div>
+      </div>
+
+      <!-- Programs Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Programs ▾</button>
+        <div class="dropdown-content">
+          <a href="../programs/programs.html">All Programs</a>
+          <a href="../programs/dae-cit.html">DAE CIT</a>
+          <a href="../programs/dae-mechanical.html">DAE Mechanical</a>
+          <a href="../programs/dae-civil.html">DAE Civil</a>
+          <a href="../programs/dae-electrical.html">DAE Electrical</a>
+        </div>
+      </div>
+
+      <!-- Departments Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Departments ▾</button>
+        <div class="dropdown-content">
+          <a href="../departments/departments.html">All Departments</a>
+          <a href="../departments/cit.html">CIT</a>
+          <a href="../departments/mechanical.html">Mechanical</a>
+          <a href="../departments/civil.html">Civil</a>
+          <a href="../departments/electrical.html">Electrical</a>
+        </div>
+      </div>
+
+      <!-- Examination Dropdown -->
+      <div class="dropdown">
+        <button class="drop-btn">Examination ▾</button>
+        <div class="dropdown-content">
+          <a href="../examination/examination.html">Examination</a>
+          <a href="../examination/date-sheet.html">Date Sheet</a>
+          <a href="../examination/results.html">Results</a>
+        </div>
+      </div>
+
+      <!-- Extra items -->
+      <a href="../facilities/facilities.html" class="extra-item">Facilities</a>
+      <a href="../gallery/gallery.html" class="extra-item">Gallery</a>
+      <a href="../contact/contact.html" class="extra-item">Contact</a>
+
+      <!-- More menu -->
+      <div class="dropdown more-menu">
+        <button class="drop-btn">More ▾</button>
+        <div class="dropdown-content">
+          <a href="../facilities/facilities.html">Facilities</a>
+          <a href="../gallery/gallery.html">Gallery</a>
+          <a href="../contact/contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu-toggle" id="toggleBtn">☰</div>
+  </header>
+
+
+  <section class="developer-section">
+    <div class="developer-card">
+      <div class="developer-image">
+        <img src="../assets/img/developer/profile.png" alt="Zain Ul Abdeen - Web Developer" class="profile-img">
+        <h1>Zain Ul Abdeen</h1>
+        <span class="badge">Web Developer & DAE CIT Student</span>
+
+        <div class="social-links">
+          <a href="https://github.com/zainulabdeen" target="_blank" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://linkedin.com/in/zainulabdeen" target="_blank" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://twitter.com/zainulabdeen" target="_blank" title="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="mailto:zain@gctlayyah.edu.pk" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Side - Details -->
+      <div class="developer-details">
+        <h2>About Me</h2>
+        <h3>Frontend Developer & DAE CIT Student</h3>
+        <p>
+          I am a passionate web developer and 2nd year DAE CIT student at Government College of Technology Layyah.
+          I specialize in creating modern, responsive, and user-friendly websites that deliver exceptional experiences.
+          This official website for GCT Layyah is my proudest project, designed and developed from scratch to serve
+          students and faculty with excellence.
+        </p>
+
+        <!-- Quick Info Grid -->
+        <div class="info-grid">
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Layyah, Pakistan</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-code"></i>
+            <span>Frontend Developer</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-graduation-cap"></i>
+            <span>DAE CIT</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <span>1+ Years Experience</span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Commitment</div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills">
+          <h3 style="color: var(--navy); margin-bottom: 1rem;">Technical Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">PHP (Basic)</span>
+            <span class="skill-tag">MySQL (Basic)</span>
+          </div>
+        </div>
+
+        <!-- Project Buttons -->
+        <div class="project-buttons">
+          <a href="#" target="_blank" class="btn-developer primary">
+            <i class="fas fa-briefcase"></i> Portfolio
+          </a>
+          <a href="https://github.com/zainulabdeen/gct-layyah" target="_blank" class="btn-developer secondary">
+            <i class="fab fa-github"></i> View Code
+          </a>
+          <a href="../contact/contact.html" class="btn-developer outline">
+            <i class="fas fa-envelope"></i> Contact Me
+          </a>
+        </div>
+
+        <!-- Note -->
+        <p
+          style="margin-top: 2rem; font-size: 0.9rem; color: #718096; border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+          <i class="fas fa-heart" style="color: #e53e3e;"></i>
+          This website is designed and developed with passion for Government College of Technology Layyah.
+          All rights reserved © 2026.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GCT Layyah</h3>
+        <p>Government College of Technology Layyah, near Chungi No.7, Layyah, Punjab, Pakistan.</p>
+        <p><i class="fas fa-phone-alt"></i> +92 300 1234567</p>
+        <p><i class="fas fa-envelope"></i> info@gctlayyah.edu.pk</p>
+        <p><i class="fab fa-facebook"></i> facebook.com/gctlayyah</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="../about/about.html">About Us</a></li>
+          <li><a href="../programs/programs.html">Programs</a></li>
+          <li><a href="../admissions/apply-online.html">Admissions</a></li>
+          <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="https://www.pbte.edu.pk" target="_blank">PBTE</a></li>
+          <li><a href="https://tevta.gop.pk" target="_blank">TEVTA</a></li>
+          <li><a href="https://www.punjab.gov.pk" target="_blank">Govt. Punjab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Developer</h3>
+        <p>Designed & developed by:</p>
+        <a href="developer.html" class="developer-link">Zain Ul Abdeen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Government College of Technology Layyah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+
+</html>
